@@ -9,6 +9,8 @@ let renderTimer;
 let spineData;
 
 let customScale = 1;
+let positionX = 0;
+let positionY = 0;
 let targetFps = 60;
 let bgmfile = './assets/audio/Sugar story.flac';
 let bgmvolume = 0;
@@ -32,7 +34,17 @@ let flipped = false;
 let transpose = 1;
 
 let currentTracks = []; // 跟踪当前播放的音频
-window.selectedLanguage = 'Japanese'; // 全局语言变量（挂载到window对象）
+let interfaceLanguage = 'default';
+let steamLanguage = '';
+let subtitleLanguagePreference = 'auto';
+window.selectedLanguage = 'English';
+const subtitleLocales = {
+	English: 'en',
+	Chinese: 'zh-Hans',
+	TraditionalChinese: 'zh-Hant',
+	Japanese: 'ja',
+	Korean: 'ko'
+};
 
 const CHARACTER = 'Serika';
 let modelResolution = '8k';
@@ -44,7 +56,7 @@ const HAS_A = { eye: false, point: true };
 
 const AUDIO_DETAIL = [
 	{ 
-		dialog: { 
+		dialog: {
 			Japanese: [
 				"（もっと頑張るしかない。この町が無くなりそうなのを放っておくわけにはいかないから…）",
 				"今は…頼れる大人もいるから…。"
@@ -56,11 +68,19 @@ const AUDIO_DETAIL = [
 			Chinese: [
 				"（只能全力以赴了。不能坐视这座城镇消失…）",
 				"现在…还、还有可以依靠的大人…"
+			],
+			TraditionalChinese: [
+				"（只能更加努力了。不能坐視這座城鎮消失…）",
+				"現在…還有可以依靠的大人…"
+			],
+			Korean: [
+				"(최선을 다하는 수밖엔 없어. 이 마을을 사라지게 둘 순 없으니까….)",
+				"지금은…. 의지할 어른도 있으니까…."
 			]
 		} 
 	},
 	{ 
-		dialog: { 
+		dialog: {
 			Japanese: [
 				"先生、こっちに来て。私と一緒に乗る？",
 				"…あはは、冗談だよ。いくらなんでもそれは無理だよね。"
@@ -72,11 +92,19 @@ const AUDIO_DETAIL = [
 			Chinese: [
 				"老师，你过来，要和我一起坐吗？",
 				"...哈哈，开玩笑的。那样也太夸张了。"
+			],
+			TraditionalChinese: [
+				"老師，過來這邊。要和我一起坐嗎？",
+				"…啊哈哈，開玩笑的。再怎麼說那也是做不到的吧。"
+			],
+			Korean: [
+				"선생님, 이리 와. 나랑 같이 탈까?",
+				"…아하하, 농담이야. 아무리 그래도 그건 무리지."
 			]
 		} 
 	},
 	{ 
-		dialog: { 
+		dialog: {
 			Japanese: [
 				"あの～、聞いてる？今めっちゃ真面目な雰囲気なんだから。",
 				"…まったく。"
@@ -88,11 +116,19 @@ const AUDIO_DETAIL = [
 			Chinese: [
 				"喂，你在听吗？我现在很严肃呢。",
 				"…我是说真的。"
+			],
+			TraditionalChinese: [
+				"那個～你有在聽嗎？我現在很嚴肅呢。",
+				"……真是的。"
+			],
+			Korean: [
+				"저기, 듣고 있어? 지금 엄청 진지한 분위기라고.",
+				"…정말이지."
 			]
 		} 
 	},
 	{ 
-		dialog: { 
+		dialog: {
 			Japanese: [
 				"…うん？ご苦労様って？",
 				"私の努力をよく知ってるって、何それ…。",
@@ -110,11 +146,23 @@ const AUDIO_DETAIL = [
 				"你说知道我在努力…",
 				"你、你在说什么呀？不要突然安慰我！！",
 				"只是眼睛里进了灰尘而已！"
+			],
+			TraditionalChinese: [
+				"……嗯？辛苦了？",
+				"你說你很清楚我有多努力，那是怎樣……",
+				"你，你在說什麼！？不要突然安慰我！！",
+				"這，這不是那樣的，只是因為眼睛裡有灰塵…！"
+			],
+			Korean: [
+				"…응? 고생 많았다고?",
+				"내가 노력하는 걸 알고 있다니 무슨…",
+				"무, 무슨 소리야?! 갑자기 위로하지 마!!",
+				"이, 이건 눈에 먼지가 들어간 것 뿐이니까…!"
 			]
 		} 
 	},
 	{ 
-		dialog: { 
+		dialog: {
 			Japanese: [
 				"（でも先生じゃなかったら…私はもっと前に諦めてたかもしれない）",
 				"な、なに？！何でそんなにじっとしているの…？"
@@ -126,11 +174,19 @@ const AUDIO_DETAIL = [
 			Chinese: [
 				"（不过要不是老师的话…我说不定早就放弃了）",
 				"什、什么？！为什么那样看着我…？"
+			],
+			TraditionalChinese: [
+				"（不過要不是因為老師的話…我說不定早就放棄了）",
+				"怎，怎麼！？為什麼那樣看著我……？"
+			],
+			Korean: [
+				"(그래도 선생님이 아니었으면…. 나는 훨씬 더 전에 포기했을 지도 몰라.)",
+				"뭐, 뭐야?! 왜 그렇게 빤히…."
 			]
 		} 
 	},
 	{ 
-		dialog: { 
+		dialog: {
 			Japanese: [
 				"押してくれる？",
 				"だ、大丈夫じゃないわ！誰かが見てたらどうするつもり！",
@@ -148,6 +204,18 @@ const AUDIO_DETAIL = [
 				"没、没关系！被别人看到的话怎么办！",
 				"虽、虽然一个人都没有，但如果那样...",
 				"如、如果被人发现这样和老师单独约会的样子..."
+			],
+			TraditionalChinese: [
+				"你要推我？",
+				"沒，沒關係才怪！被別人看到的話怎麼辦！",
+				"…什，什麼都沒有啦！！",
+				"像，像這樣和老師單獨約會的樣子被人看到的話…"
+			],
+			Korean: [
+				"밀어주겠다고?",
+				"괘, 괜찮아! 누가보면 어쩌려고 그래!",
+				"…아, 아무도 없긴 하지만 그래도!!",
+				"이, 이렇게 선생님과 단둘이 데이트하고 있는 걸 들켜버리면…."
 			]
 		} 
 	}
@@ -332,7 +400,8 @@ function drawHitboxes() {
 		n = (n / transpose) - (d[side].length / (transpose * 2));
 		n = n * customScale + (d[side].length / (transpose * 2));
 		n = (d[side].length / (transpose * 2)) - n;
-		return d[side].mid - n;
+		const offset = side === 'x' ? canvas.width * positionX : canvas.height * positionY;
+		return d[side].mid - n + offset;
 	}
 
 	for (const key in HITBOX) {
@@ -425,12 +494,45 @@ function setMouse(event) {
 		ax = canvas.width - ax;
 	}
 
-	return { x: ax, y: ay }
+	return { x: ax - canvas.width * positionX, y: ay - canvas.height * positionY };
+}
+
+function updateSubtitleLanguage() {
+	let language = subtitleLanguagePreference;
+	if (language === 'auto') {
+		const locale = interfaceLanguage === 'default' ? steamLanguage : interfaceLanguage;
+		const [primary, region] = locale.split(/[-_]/);
+		if (primary === 'tchinese' || (primary === 'zh' && ['cht', 'hant', 'tw', 'hk', 'mo'].includes(region))) {
+			language = 'TraditionalChinese';
+		} else if (primary === 'schinese' || primary === 'zh') {
+			language = 'Chinese';
+		} else if (primary === 'ja' || primary === 'japanese') {
+			language = 'Japanese';
+		} else if (primary === 'ko' || primary === 'korean' || primary === 'koreana') {
+			language = 'Korean';
+		} else {
+			language = 'English';
+		}
+	}
+
+	if (language === window.selectedLanguage) return;
+	window.selectedLanguage = language;
+	textbox.lang = subtitleLocales[language];
+	const clip = currentTracks.at(-1);
+	if (dialogBox && clip) textbox.textContent = clip.dialog[language][clip.index];
 }
 
 function init() {
 	// Wallpaper Engine settings
 	window.wallpaperPropertyListener = {
+		applyGeneralProperties: (props) => {
+			const language = props.language?.value ?? props.language;
+			const steamLocale = props.steamlanguage?.value ?? props.steamlanguage;
+			if (typeof language !== 'string' && typeof steamLocale !== 'string') return;
+			if (typeof language === 'string') interfaceLanguage = language.toLowerCase();
+			if (typeof steamLocale === 'string') steamLanguage = steamLocale.toLowerCase();
+			updateSubtitleLanguage();
+		},
 		applyUserProperties: (props) => {
 			if (props.schemecolor) {
 				bufferColor = props.schemecolor.value.split(" ");
@@ -439,8 +541,16 @@ function init() {
 			if (props.scale) {
 				customScale = props.scale.value;
 				document.documentElement.style.setProperty('--wallpaper-scale', customScale);
-				resize();
 			}
+			if (props.positionx) {
+				positionX = props.positionx.value / 100;
+				document.documentElement.style.setProperty('--wallpaper-position-x', props.positionx.value + 'vw');
+			}
+			if (props.positiony) {
+				positionY = props.positiony.value / 100;
+				document.documentElement.style.setProperty('--wallpaper-position-y', props.positiony.value + 'vh');
+			}
+			if (props.scale || props.positionx || props.positiony) resize();
 			if (props.targetfps) targetFps = props.targetfps.value;
 
 			if (props.introanimation) introAnimation = props.introanimation.value;
@@ -448,7 +558,7 @@ function init() {
 				const selected = props.modelresolution.value;
 				if (['2k', '4k', '8k'].includes(selected)) modelResolution = selected;
 			}
-			requestModelResolution();
+			requestModelResolution(Boolean(props.modelresolution));
 
 			if (props.mousetracking) mouseOptions.mousetracking = props.mousetracking.value;
 			if (props.headpatting) mouseOptions.headpatting = props.headpatting.value;
@@ -459,14 +569,10 @@ function init() {
 			if (props.dialogy) textbox.style.top = props.dialogy.value + '%';
 			if (props.drawHitboxes) mouseOptions.drawHitboxes = props.drawHitboxes.value;
 
-			// 新增：监听语言选择
 			if (props.dialoglanguage) {
-				window.selectedLanguage = props.dialoglanguage.value; // 更新全局语言变量
-				// 更新当前播放的音频文本
-				const clip = currentTracks[currentTracks.length - 1];
-				if (dialogBox && clip) {
-					textbox.textContent = clip.dialog[window.selectedLanguage][clip.index];
-				}
+				const language = props.dialoglanguage.value;
+				subtitleLanguagePreference = Object.hasOwn(subtitleLocales, language) ? language : 'auto';
+				updateSubtitleLanguage();
 			}
 
 			if (props.bgmfile) {
@@ -489,6 +595,7 @@ function init() {
 	};
 
 	textbox = document.getElementById('textbox');
+	textbox.lang = subtitleLocales[window.selectedLanguage];
 
 	canvas = document.getElementById('canvas');
 	canvas.addEventListener('mouseleave', releaseHeadpatOnExit);
@@ -519,6 +626,7 @@ function init() {
 		if (typeof introAnimation === 'undefined') introAnimation = true;
 		requestModelResolution();
 	}, 350);
+	window.addEventListener('resize', resize);
 	window.addEventListener('pagehide', event => {
 		if (event.persisted) return;
 		canvas.style.visibility = 'hidden';
@@ -567,8 +675,8 @@ function interactionLoad() {
 	return 1;
 }
 
-function requestModelResolution() {
-	if (!assetManager || modelFrame || typeof introAnimation === 'undefined' || loadingResolution === modelResolution) return;
+function requestModelResolution(force = false) {
+	if (!assetManager || modelFrame || typeof introAnimation === 'undefined' || (!force && loadingResolution === modelResolution)) return;
 	loadingResolution = modelResolution;
 	const directory = loadingResolution === '8k' ? 'assets/' : 'assets/' + loadingResolution + '/';
 	const models = [CHARACTER + '_home'];
@@ -759,9 +867,12 @@ function render() {
 function resize() {
 	let w = canvas.clientWidth;
 	let h = canvas.clientHeight;
+	if (w === 0 || h === 0) return;
 	if (canvas.width != w || canvas.height != h) {
 		canvas.width = w;
 		canvas.height = h;
+		overlay.width = w;
+		overlay.height = h;
 	}
 
 	// Set values to position skeleton to center of canvas.
@@ -787,7 +898,7 @@ function resize() {
 		transpose = 1600 / canvas.height;
 	}
 
-	mvp.ortho2d(centerX - width / 2, centerY - height / 2, width, height);
+	mvp.ortho2d(centerX - width / 2 - positionX * width, centerY - height / 2 + positionY * height, width, height);
 	gl.viewport(0, 0, canvas.width, canvas.height);
 }
 
