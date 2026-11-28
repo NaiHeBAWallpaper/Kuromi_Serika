@@ -43,7 +43,8 @@ const subtitleLocales = {
 	Chinese: 'zh-Hans',
 	TraditionalChinese: 'zh-Hant',
 	Japanese: 'ja',
-	Korean: 'ko'
+	Korean: 'ko',
+	Thai: 'th'
 };
 
 const CHARACTER = 'Serika';
@@ -66,8 +67,8 @@ const AUDIO_DETAIL = [
 				"At the very least, it's nice...h-having an adult to rely on..."
 			],
 			Chinese: [
-				"（只能全力以赴了。不能坐视这座城镇消失…）",
-				"现在…还、还有可以依靠的大人…"
+				"（我还得继续努力。总不能眼睁睁地看着这个街区自生自灭……）",
+				"现在……终于有大人可以依靠了……"
 			],
 			TraditionalChinese: [
 				"（只能更加努力了。不能坐視這座城鎮消失…）",
@@ -76,7 +77,8 @@ const AUDIO_DETAIL = [
 			Korean: [
 				"(최선을 다하는 수밖엔 없어. 이 마을을 사라지게 둘 순 없으니까….)",
 				"지금은…. 의지할 어른도 있으니까…."
-			]
+			],
+			Thai: ["(เราต้องพยายามให้ถึงที่สุด จะปล่อยให้เมืองนี้ หายไปไม่ได้เด็ดขาด...)","ก็ตอนนี้... มีผู้ใหญ่ที่วางใจได้แล้วนี่..."]
 		} 
 	},
 	{ 
@@ -87,11 +89,11 @@ const AUDIO_DETAIL = [
 			],
 			English: [
 				"Sensei, come here. Wanna join me?",
-				"...Haha. I'm only kidding. I don't think it can fit both of us."
+				"Haha. I'm only kidding. I don't think it can fit both of us."
 			],
 			Chinese: [
-				"老师，你过来，要和我一起坐吗？",
-				"...哈哈，开玩笑的。那样也太夸张了。"
+				"老师，过来呀。要不要……坐我边上？",
+				"……啊哈哈，开玩笑啦。怎么可能两个人一起荡秋千啊。"
 			],
 			TraditionalChinese: [
 				"老師，過來這邊。要和我一起坐嗎？",
@@ -100,7 +102,8 @@ const AUDIO_DETAIL = [
 			Korean: [
 				"선생님, 이리 와. 나랑 같이 탈까?",
 				"…아하하, 농담이야. 아무리 그래도 그건 무리지."
-			]
+			],
+			Thai: ["คุณครู มานี่หน่อยสิ เล่นชิงช้าด้วยกันไหม?","ฮ่าๆ ล้อเล่นน่า แบบนี้มันคงจะเกินไปหน่อยสินะ"]
 		} 
 	},
 	{ 
@@ -111,11 +114,11 @@ const AUDIO_DETAIL = [
 			],
 			English: [
 				"Hey, are you listening to me? I'm serious.",
-				"...Honestly."
+				"Honestly."
 			],
 			Chinese: [
-				"喂，你在听吗？我现在很严肃呢。",
-				"…我是说真的。"
+				"喂，听见没有？现在可是在跟你说正经的呢。",
+				"……真无语。"
 			],
 			TraditionalChinese: [
 				"那個～你有在聽嗎？我現在很嚴肅呢。",
@@ -124,7 +127,8 @@ const AUDIO_DETAIL = [
 			Korean: [
 				"저기, 듣고 있어? 지금 엄청 진지한 분위기라고.",
 				"…정말이지."
-			]
+			],
+			Thai: ["นี่! ฟังฉันอยู่ไหม? ตอนนี้บรรยากาศตึงเครียดสุดๆ เลยนะ","จริงๆ เลยนะ..."]
 		} 
 	},
 	{ 
@@ -142,10 +146,10 @@ const AUDIO_DETAIL = [
 				"It's nothing... I just have...dust in my eyes. That's it!"
 			],
 			Chinese: [
-				"…嗯？你说很辛苦吗？",
-				"你说知道我在努力…",
-				"你、你在说什么呀？不要突然安慰我！！",
-				"只是眼睛里进了灰尘而已！"
+				"嗯……？你说我辛苦了？",
+				"你知道我一直都很努力？什么意思啊……",
+				"呃，说这个干嘛？不要莫名其妙地突然安慰我好不好！",
+				"这……不是那样的！就是眼里……进了沙子……！"
 			],
 			TraditionalChinese: [
 				"……嗯？辛苦了？",
@@ -158,7 +162,8 @@ const AUDIO_DETAIL = [
 				"내가 노력하는 걸 알고 있다니 무슨…",
 				"무, 무슨 소리야?! 갑자기 위로하지 마!!",
 				"이, 이건 눈에 먼지가 들어간 것 뿐이니까…!"
-			]
+			],
+			Thai: ["หืม? ขอบคุณที่ พยายามอย่างหนักงั้นเหรอ","นี่รู้เรื่องที่ฉันพยายาม ทำด้วยเหรอ อะไรกัน...","พะ... พูดอะไรน่ะ?! ทำไมจู่ๆ ก็มาปลอบกัน?!","ฝะ... ฝุ่นน่ะ! ฝุ่นที่ไหนมาเข้าตาเนี่ย...!"]
 		} 
 	},
 	{ 
@@ -172,8 +177,8 @@ const AUDIO_DETAIL = [
 				"Huh...? Why are you staring?! Do I have something on my face...?"
 			],
 			Chinese: [
-				"（不过要不是老师的话…我说不定早就放弃了）",
-				"什、什么？！为什么那样看着我…？"
+				"（其实如果没有老师……我可能在很早以前就已经放弃了。）",
+				"干，干嘛？！为什么要一直这样，盯着我看啊……"
 			],
 			TraditionalChinese: [
 				"（不過要不是因為老師的話…我說不定早就放棄了）",
@@ -182,7 +187,8 @@ const AUDIO_DETAIL = [
 			Korean: [
 				"(그래도 선생님이 아니었으면…. 나는 훨씬 더 전에 포기했을 지도 몰라.)",
 				"뭐, 뭐야?! 왜 그렇게 빤히…."
-			]
+			],
+			Thai: ["(แต่ถ้าไม่มีคุณครูล่ะก็... ฉันก็คงอาจยอมแพ้ ไปตั้งนานแล้วก็ได้)","มะ... มีอะไรเหรอ?! ทำไมถึงจ้องแบบนั้น..."]
 		} 
 	},
 	{ 
@@ -197,13 +203,13 @@ const AUDIO_DETAIL = [
 				"What? You wanna push the swing for me?",
 				"No... You don't have to do that! What if someone sees us?!",
 				"I mean...there's no one around, but still!",
-				"What... What if...people see us together...?"
+				"I-If people find out that I'm on a date with Sensei like this..."
 			],
 			Chinese: [
-				"你说你要帮我？",
-				"没、没关系！被别人看到的话怎么办！",
-				"虽、虽然一个人都没有，但如果那样...",
-				"如、如果被人发现这样和老师单独约会的样子..."
+				"要帮我推？",
+				"怎，怎么会没关系！别人看到了该怎么说啊！",
+				"……没，没什么意思好吧！！",
+				"就，就是我们……我和老师两个人单独出来玩的事情，被别人知道的话……"
 			],
 			TraditionalChinese: [
 				"你要推我？",
@@ -216,7 +222,8 @@ const AUDIO_DETAIL = [
 				"괘, 괜찮아! 누가보면 어쩌려고 그래!",
 				"…아, 아무도 없긴 하지만 그래도!!",
 				"이, 이렇게 선생님과 단둘이 데이트하고 있는 걸 들켜버리면…."
-			]
+			],
+			Thai: ["จะแกว่งชิงช้าให้งั้นเหรอ?","มะ... ไม่เป็นไร! ถ้ามีคนเห็นเข้าจะทำยังไง!","ถึงตอนนี้จะไม่มีใครอยู่ก็เถอะ!!","ถ้าคนอื่นรู้เรื่องที่เรามาเดต สองต่อสองกับคุณครูแบบนี้ จะทำยังไงดีนะ..."]
 		} 
 	}
 ];
@@ -327,7 +334,7 @@ function playVoiceline() {
 			track.play().catch(finish);
 
 			if (dialogBox) {
-				textbox.textContent = dialog[window.selectedLanguage][index];
+				textbox.textContent = getSubtitleText(dialog, window.selectedLanguage, index);
 				textbox.style.opacity = 1;
 			}
 		},
@@ -497,6 +504,16 @@ function setMouse(event) {
 	return { x: ax - canvas.width * positionX, y: ay - canvas.height * positionY };
 }
 
+function getSubtitleText(dialog, language, index) {
+	let text = dialog?.[language]?.[index];
+	if (text == null && language === 'Thai') {
+		language = 'English';
+		text = dialog?.[language]?.[index];
+	}
+	textbox.lang = subtitleLocales[language];
+	return text ?? "";
+}
+
 function updateSubtitleLanguage() {
 	let language = subtitleLanguagePreference;
 	if (language === 'auto') {
@@ -510,6 +527,8 @@ function updateSubtitleLanguage() {
 			language = 'Japanese';
 		} else if (primary === 'ko' || primary === 'korean' || primary === 'koreana') {
 			language = 'Korean';
+		} else if (primary === 'th' || primary === 'thai') {
+			language = 'Thai';
 		} else {
 			language = 'English';
 		}
@@ -519,7 +538,7 @@ function updateSubtitleLanguage() {
 	window.selectedLanguage = language;
 	textbox.lang = subtitleLocales[language];
 	const clip = currentTracks.at(-1);
-	if (dialogBox && clip) textbox.textContent = clip.dialog[language][clip.index];
+	if (dialogBox && clip) textbox.textContent = getSubtitleText(clip.dialog, language, clip.index);
 }
 
 function init() {
