@@ -1,3 +1,5 @@
+![Kuromi Serika wallpaper preview](assets/loading.jpg)
+
 # Kuromi Serika
 
 A Blue Archive web wallpaper for Wallpaper Engine.
